@@ -1,0 +1,6 @@
+# Local virtualenv used for pip-compile - never commit it
+.venv/
+__pycache__/
+*.pyc
+# Local build output
+image.tar
