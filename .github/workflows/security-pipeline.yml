@@ -89,7 +89,8 @@ jobs:
         with: { python-version: '3.11' }
       - run: pip install pip-audit
       - name: Run pip-audit against pinned deps
-        run: pip-audit -r requirements.txt --strict --output audit-results.txt
+        shell: bash
+        run: pip-audit -r requirements.txt --strict 2>&1 | tee audit-results.txt
       - if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
         with:

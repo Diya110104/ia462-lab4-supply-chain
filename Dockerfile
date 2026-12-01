@@ -12,6 +12,7 @@ RUN groupadd --system appgroup && \
 
 WORKDIR /app
 COPY --chown=appuser:appgroup requirements.lock ./requirements.txt
+RUN pip uninstall -y setuptools wheel
 RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 COPY --chown=appuser:appgroup app/ ./app/
 
