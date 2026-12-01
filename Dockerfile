@@ -7,6 +7,7 @@ FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f44
 LABEL maintainer="student@emich.edu"
 LABEL description="IA 462 Lab 4 - Supply-Chain-Hardened App"
 
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system appgroup && \
     useradd  --system --gid appgroup --home /app --shell /usr/sbin/nologin appuser
 
