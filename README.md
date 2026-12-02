@@ -87,3 +87,10 @@ Enabled under *Settings → Code security and analysis*:
    - **Trivy:** may also fail on the same Python CVEs found inside the image.
    - Merge is blocked by branch protection.
 6. Close the PR **without merging**. `main` stays green.
+
+## Findings while building this lab
+- **Trivy flagged the base image, not my app.** `python:3.11-slim` ships `setuptools` (bundling a vulnerable `jaraco.context`) and `wheel`; both HIGH. The app doesn't need them, so the Dockerfile removes them — smaller attack surface.
+- **A Debian OS package (`libzstd1`) had a HIGH CVE** fixed upstream after the pinned digest was built. The Dockerfile now runs `apt-get upgrade` at build time. Trade-off: digest pinning gives reproducibility; build-time patching + Dependabot's weekly `docker` digest bump keep it secure.
+- **pip-audit writes no file when nothing is found**, so the workflow now uses `tee` to always save `audit-results.txt` as an artifact.
+- **SBOM snapshot:** `sboms/` holds SPDX, CycloneDX and table SBOMs — **104 packages** in the SPDX document.
+- **Merging as a solo owner:** branch protection requires 1 approval and GitHub blocks self-approval, so I temporarily allowed admin bypass to merge PRs whose checks had all passed, then re-enabled "Do not allow bypassing".
