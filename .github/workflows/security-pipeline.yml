@@ -27,7 +27,7 @@ jobs:
           docker save ia462-lab4:${{ github.sha }} -o image.tar
 
       - name: Upload image
-        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: docker-image
           path: image.tar
@@ -54,7 +54,7 @@ jobs:
           output: trivy-results.txt
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trivy-results
           path: trivy-results.txt
@@ -73,7 +73,7 @@ jobs:
       - run: |
           syft ia462-lab4:${{ github.sha }} -o spdx-json > sbom.spdx.json
           syft ia462-lab4:${{ github.sha }} -o table   > sbom.table.txt
-      - uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom
           path: |
@@ -92,7 +92,7 @@ jobs:
         shell: bash
         run: pip-audit -r requirements.txt --strict 2>&1 | tee audit-results.txt
       - if: always()
-        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pip-audit-results
           path: audit-results.txt
